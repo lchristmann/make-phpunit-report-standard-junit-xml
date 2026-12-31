@@ -3,7 +3,7 @@
 PHPUnit's JUnit test reports often cause problems, because they deviate from the standard, mainly in two ways:
 
 - nested `<testsuite>` elements
-- calling the `classname` property on `<testcase>` elements "`class`" instead
+- a "`class`" property on `<testcase>` elements, which is not part of the usual format (current PHPUnit versions write `classname` next to it)
 
 I've marked those issues in the `phpunit-junit-xml-report.xml` with TODO comments.
 
@@ -24,6 +24,20 @@ Implementation:
 
 - use [PHP XML DOM Parser](https://www.w3schools.com/php/php_xml_dom.asp) - an easy way to process XML documents in PHP
 - have input and output file path configurable as command line arguments
+
+## What the script does
+
+- puts every `<testcase>` into one flat `<testsuite>`, usually the one of its test class, however deeply it was nested
+- counts the totals on `<testsuite>` and `<testsuites>` from those test cases
+- removes `class` and keeps `classname` (if there is only `class`, it becomes `classname`, with dots instead of backslashes)
+- exits with `1` if it can't read the input or write the output
+
+### Limits
+
+The script can only carry over what PHPUnit writes into the report:
+
+- errors in `setUpBeforeClass`, `tearDownAfterClass` or a data provider can be missing from it, so keep relying on PHPUnit's exit code to fail your build
+- PHPUnit can count tests without writing a `<testcase>` for them, e.g. when a whole class is skipped; the script then prints a warning, and the output totals don't include them
 
 ## The desired result
 
@@ -53,3 +67,11 @@ docker run --rm --volume C:\path\to\project:/app --workdir /app php:8.2-cli php 
 - `--workdir /app` sets the container's working directory (it's where we mounted our volume, so this project's files are there!)
 - `bash -c "..."` [executes the given string as a command](https://www.reddit.com/r/docker/comments/10ng7hd/what_is_the_purpose_of_bash_c/)
   - note that we could execute more commands by chaining them: `command1 && command2`
+
+## Running the tests
+
+The tests run PHPUnit on a small project in `tests/fixtures/project` (whose tests fail on purpose), convert the real report and check that no test case or result gets lost.
+
+```shell
+docker run --rm --volume "$PWD":/app --workdir /app composer:2 sh -c "composer install && composer test"
+```
