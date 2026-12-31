@@ -71,3 +71,7 @@ docker run --rm --volume "$PWD":/app --workdir /app composer:2 sh -c "composer i
 ```
 
 The tests convert reports of the installed PHPUnit (11 to 13), created from a small project whose tests fail on purpose, and committed reports of PHPUnit 4.8, 5.7 and 6.0.
+
+## License
+
+[MIT](LICENSE)

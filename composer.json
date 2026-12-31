@@ -1,6 +1,7 @@
 {
     "name": "lchristmann/make-phpunit-report-standard-junit-xml",
     "description": "Turns a PHPUnit JUnit XML report into a flat JUnit XML report.",
+    "license": "MIT",
     "require": {
         "php": ">=8.2",
         "ext-dom": "*"
