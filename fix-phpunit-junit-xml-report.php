@@ -6,6 +6,8 @@
  *    usually the one of its test class, however deeply PHPUnit had nested it.
  * 2. The totals on <testsuite> and <testsuites> are counted from those test cases.
  * 3. The "class" attribute is removed from <testcase> elements in favour of "classname".
+ * 4. Data set test cases without "classname" and "file" (PHPUnit 4, 5 and early 6) get
+ *    both from the suite of their test class.
  *
  * The script accepts two mandatory parameters:
  * - input file path (relative or absolute)
@@ -170,6 +172,11 @@ function flattenReport(DOMDocument $source): DOMDocument
                 $copy->setAttribute('classname', str_replace('\\', '.', $copy->getAttribute('class')));
             }
             $copy->removeAttribute('class');
+        }
+        // Old PHPUnit versions write neither for data sets. PHPT suites have no file.
+        if (!$copy->hasAttribute('classname') && !$copy->hasAttribute('file') && $owner->hasAttribute('file')) {
+            $copy->setAttribute('classname', str_replace('\\', '.', $owner->getAttribute('name')));
+            $copy->setAttribute('file', $owner->getAttribute('file'));
         }
 
         $testcasesBySuite[$key][] = $copy;
