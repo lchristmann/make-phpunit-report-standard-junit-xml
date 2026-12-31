@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache" failOnWarning="true">
+    <testsuites>
+        <testsuite name="Converter">
+            <directory>tests</directory>
+            <exclude>tests/fixtures</exclude>
+        </testsuite>
+    </testsuites>
+</phpunit>
