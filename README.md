@@ -13,7 +13,7 @@ The old versions write incomplete entries for tests with data providers:
 <testcase name="testWithDataSets with data set &quot;one&quot;" assertions="1" time="0.000208"/>
 ```
 
-In BrowserStack, such test cases were not listed under their test file: for one test class, only 6 of its 97 tests were. After the conversion, all 97 were.
+BrowserStack doesn't list such test cases under their test file. With [a PHPUnit 5.7 report](tests/fixtures/legacy/reports/phpunit-5.7.xml), they showed up in separate groups such as `OutcomesTest::testWithDataSets`, without a class name. After the conversion, they were listed under `OutcomesTest.php`, together with the other tests of their class.
 
 | PHPUnit | Data set test cases | `classname` attribute |
 |---|---|---|
