@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="" tests="7" assertions="6" failures="1" errors="1" time="0.001407">
+    <testsuite name="Unit" tests="4" assertions="3" failures="1" errors="1" time="0.000853">
+      <testsuite name="Fixture\Unit\OutcomesTest" file="/project/tests/Unit/OutcomesTest.php" tests="4" assertions="3" failures="1" errors="1" time="0.000853">
+        <testcase name="testPasses" class="Fixture\Unit\OutcomesTest" file="/project/tests/Unit/OutcomesTest.php" line="9" assertions="1" time="0.000252"/>
+        <testsuite name="Fixture\Unit\OutcomesTest::testWithDataSets" tests="2" assertions="2" failures="1" errors="0" time="0.000414">
+          <testcase name="testWithDataSets with data set &quot;one&quot;" assertions="1" time="0.000208"/>
+          <testcase name="testWithDataSets with data set &quot;two&quot;" assertions="1" time="0.000206">
+            <failure type="PHPUnit_Framework_ExpectationFailedException">Fixture\Unit\OutcomesTest::testWithDataSets with data set "two" (2)
+Failed asserting that 2 is identical to 1.
+
+/project/tests/Unit/OutcomesTest.php:17
+</failure>
+          </testcase>
+        </testsuite>
+        <testcase name="testErrors" class="Fixture\Unit\OutcomesTest" file="/project/tests/Unit/OutcomesTest.php" line="25" assertions="0" time="0.000187">
+          <error type="LogicException">Fixture\Unit\OutcomesTest::testErrors
+LogicException: expected error
+
+/project/tests/Unit/OutcomesTest.php:27
+</error>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="3" assertions="3" failures="0" errors="0" time="0.000554">
+      <testsuite name="Fixture\Feature\SecondSuiteTest" file="/project/tests/Feature/SecondSuiteTest.php" tests="3" assertions="3" failures="0" errors="0" time="0.000554">
+        <testsuite name="Fixture\Feature\SecondSuiteTest::testOnlyDataSets" tests="3" assertions="3" failures="0" errors="0" time="0.000554">
+          <testcase name="testOnlyDataSets with data set #0" assertions="1" time="0.000235"/>
+          <testcase name="testOnlyDataSets with data set #1" assertions="1" time="0.000172"/>
+          <testcase name="testOnlyDataSets with data set #2" assertions="1" time="0.000147"/>
+        </testsuite>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -143,6 +143,63 @@ final class ConverterTest extends TestCase
         );
     }
 
+    /** @return array<string, array{string}> reports of versions which leave data set cases incomplete */
+    public static function legacyReports(): array
+    {
+        return [
+            'PHPUnit 4.8' => [__DIR__ . '/fixtures/legacy/reports/phpunit-4.8.xml'],
+            'PHPUnit 5.7' => [__DIR__ . '/fixtures/legacy/reports/phpunit-5.7.xml'],
+            'PHPUnit 6.0' => [__DIR__ . '/fixtures/legacy/reports/phpunit-6.0.xml'],
+        ];
+    }
+
+    #[DataProvider('legacyReports')]
+    public function testKeepsEveryTestCaseOfLegacyReports(string $input): void
+    {
+        [$exit, , $stderr] = $this->convert($input, $this->tmp . '/out.xml');
+        $this->assertSame(0, $exit, $stderr);
+
+        $cases = function (DOMXPath $report): array {
+            $cases = [];
+            foreach ($report->query('//testcase') as $case) {
+                $cases[] = implode('|', [
+                    $case->getAttribute('name'),
+                    $case->getAttribute('assertions'),
+                    $case->getAttribute('time'),
+                    trim($case->textContent),
+                ]);
+            }
+            sort($cases);
+
+            return $cases;
+        };
+        $output = $this->load($this->tmp . '/out.xml');
+
+        $this->assertSame($cases($this->load($input)), $cases($output));
+        $this->assertSame(0, $output->query('//testsuite/testsuite')->length, 'nested suites');
+    }
+
+    #[DataProvider('legacyReports')]
+    public function testCompletesDataSetCasesOfLegacyReports(string $input): void
+    {
+        $this->convert($input, $this->tmp . '/out.xml');
+        $output = $this->load($this->tmp . '/out.xml');
+
+        $dataSets = $output->query('//testcase[contains(@name, "with data set")]');
+        $this->assertSame(5, $dataSets->length);
+        foreach ($dataSets as $case) {
+            $suite = $case->parentNode;
+            $this->assertSame(
+                str_replace('\\', '.', $suite->getAttribute('name')),
+                $case->getAttribute('classname'),
+                $case->getAttribute('name'),
+            );
+            $this->assertSame($suite->getAttribute('file'), $case->getAttribute('file'));
+            // The report doesn't say where the method is, so there's nothing to fill in.
+            $this->assertFalse($case->hasAttribute('line'));
+        }
+    }
+
     /** @return array<string, array{?string}> */
     public static function badInputs(): array
     {
